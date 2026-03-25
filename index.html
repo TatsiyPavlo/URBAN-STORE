@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URBAN STORE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family: 'Montserrat', sans-serif;
+    background:#0f0f0f;
+    color:white;
+}
+
+/* NAV */
+nav {
+    display:flex;
+    justify-content:space-between;
+    padding:20px 40px;
+    background:black;
+    position:sticky;
+    top:0;
+}
+
+.cart {
+    cursor:pointer;
+}
+
+/* HERO */
+.hero {
+    height:80vh;
+    background:url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d") center/cover;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero h1 {
+    font-size:50px;
+}
+
+/* PRODUCTS */
+.products {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:20px;
+    padding:40px;
+}
+
+.card {
+    background:#1a1a1a;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.card img {
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.card button {
+    width:90%;
+    margin:10px;
+    padding:10px;
+}
+
+/* CART MODAL */
+.cartBox {
+    position:fixed;
+    right:-400px;
+    top:0;
+    width:300px;
+    height:100%;
+    background:black;
+    padding:20px;
+    transition:0.3s;
+}
+
+.cartBox.active {
+    right:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>URBAN</h2>
+<div class="cart" onclick="toggleCart()">🛒 (<span id="count">0</span>)</div>
+</nav>
+
+<section class="hero">
+<h1>NEW COLLECTION</h1>
+</section>
+
+<section class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520975922203-b5b6f6b1e5c9">
+<h3>Hoodie</h3>
+<p>$25</p>
+<button onclick="addToCart('Hoodie',25)">В корзину</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520974735194-9b8c1b8b7d84">
+<h3>T-Shirt</h3>
+<p>$15</p>
+<button onclick="addToCart('T-Shirt',15)">В корзину</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519744346363-d3d7a1f5c3a1">
+<h3>Sneakers</h3>
+<p>$40</p>
+<button onclick="addToCart('Sneakers',40)">В корзину</button>
+</div>
+
+</section>
+
+<!-- CART -->
+<div class="cartBox" id="cartBox">
+<h2>Корзина</h2>
+<div id="items"></div>
+<h3 id="total">Итого: $0</h3>
+
+<button onclick="checkout()">Оформить заказ</button>
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(name, price){
+    cart.push({name, price});
+    updateCart();
+}
+
+function updateCart(){
+    document.getElementById("count").innerText = cart.length;
+
+    let items = "";
+    let total = 0;
+
+    cart.forEach(item => {
+        items += `<p>${item.name} - $${item.price}</p>`;
+        total += item.price;
+    });
+
+    document.getElementById("items").innerHTML = items;
+    document.getElementById("total").innerText = "Итого: $" + total;
+}
+
+function toggleCart(){
+    document.getElementById("cartBox").classList.toggle("active");
+}
+
+function checkout(){
+    let text = "Заказ:\n";
+
+    cart.forEach(item => {
+        text += item.name + " - $" + item.price + "\n";
+    });
+
+    window.open("https://t.me/yourusername?text=" + encodeURIComponent(text));
+}
+</script>
+
+</body>
+</html>
